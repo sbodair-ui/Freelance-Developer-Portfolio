@@ -1,36 +1,48 @@
 
 from pathlib import Path
-from organizer import get_files, get_file_extension, get_file_category
+
+from organizer import (
+    get_files,
+    get_file_category,
+    organize_file
+)
 
 
 def main():
-    # Step 1: Locate the sample_files folder
+
+    # Locate sample folder
     project_folder = Path(__file__).parent
     sample_folder = project_folder / "sample_files"
 
-    # Step 2: Retrieve files
+    # Retrieve files
     files = get_files(sample_folder)
 
-    # Step 3: Display results
     print("\nFILE ORGANIZER")
     print("----------------------------")
 
+    organized_count = 0
+
     for file in files:
-        extension = get_file_extension(file)
+
         category = get_file_category(file)
 
-        print(f"File: {file.name}")
-        print(f"Extension: {extension}")
-        print(f"Category: {category}")
-        print("----------------------------")
+        # Create category folder path
+        destination_folder = sample_folder / category
 
-    # Step 4: Display total
-    print(f"Total files found: {len(files)}")
+        # Move file
+        success = organize_file(file, destination_folder)
+
+        if success:
+            print(f"Organized: {file.name} -> {category}")
+            organized_count += 1
+
+    print("----------------------------")
+    print(f"Files organized: {organized_count}")
 
 
-# Start application
 if __name__ == "__main__":
     main()
+
 
 
 
