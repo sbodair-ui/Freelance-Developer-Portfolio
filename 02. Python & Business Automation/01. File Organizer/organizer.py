@@ -1,6 +1,7 @@
 
 from pathlib import Path
 from config import FILE_CATEGORIES
+import shutil
 
 def get_files(folder_path):
     """
@@ -40,4 +41,29 @@ def get_file_category(file_path):
             return category
 
     return "Other"
+    
+
+def organize_file(file_path, destination_folder):
+    """
+    Move a file into its destination folder.
+    """
+
+    file_path = Path(file_path)
+    destination_folder = Path(destination_folder)
+
+    # Create destination folder if necessary
+    destination_folder.mkdir(parents=True, exist_ok=True)
+
+    # Build destination file path
+    destination_path = destination_folder / file_path.name
+
+    # Prevent overwriting existing files
+    if destination_path.exists():
+        print(f"Skipped: {file_path.name} already exists.")
+        return False
+
+    # Move the file
+    shutil.move(str(file_path), str(destination_path))
+
+    return True
 
