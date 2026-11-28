@@ -16,18 +16,17 @@ def main():
   print("----------------------------")
 
 for file in files:
-    extension = get_file_extension(file)
-    category = get_file_category(file)
+        extension = get_file_extension(file)
+        category = get_file_category(file)
 
-    print(f"File: {file.name}")
-    print(f"Extension: {extension}")
-    print(f"Category: {category}")
-    print("----------------------------")
+        print(f"File: {file.name}")
+        print(f"Extension: {extension}")
+        print(f"Category: {category}")
+        print("----------------------------")
 
-    print(f"File: {file.name} | Extension: {extension}")
+    print(f"Total files found: {len(files)}")
 
-  print("----------------------------")
-  print(f"Total files found: {len(files)}")
 
 if __name__ == "__main__":
-  main()
+    main()
+
