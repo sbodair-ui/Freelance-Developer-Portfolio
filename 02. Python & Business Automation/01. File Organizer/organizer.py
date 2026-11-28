@@ -26,3 +26,18 @@ def get_file_extension(file_path):
     file = Path(file_path)
 
     return file.suffix.lower()
+
+
+def get_file_category(file_path):
+    """
+    Determine which category a file belongs to.
+    """
+
+    extension = get_file_extension(file_path)
+
+    for category, extensions in FILE_CATEGORIES.items():
+        if extension in extensions:
+            return category
+
+    return "Other"
+
