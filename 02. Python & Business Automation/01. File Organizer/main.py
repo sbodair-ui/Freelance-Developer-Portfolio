@@ -1,5 +1,5 @@
 from pathlib import Path
-from organizer import get_files
+from organizer import get_files, get_file_extension
 
 
 def main():
