@@ -16,7 +16,9 @@ def main():
   print("----------------------------")
 
   for file in files:
-    print(file.name)
+    extension = get_file_extension(file)
+
+    print(f"File: {file.name} | Extension: {extension}")
 
   print("----------------------------")
   print(f"Total files found: {len(files)}")
