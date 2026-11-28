@@ -1,28 +1,47 @@
 
+import shutil
+import logging
+
 from pathlib import Path
 from config import FILE_CATEGORIES
-import shutil
+
+
+# Configure logging
+logging.basicConfig(
+    filename="organizer.log",
+    level=logging.INFO,
+    format="%(asctime)s - %(levelname)s - %(message)s"
+)
+
 
 def get_files(folder_path):
-    """
-    Retrieve all files from a specified folder.
-    """
+    """Retrieve files from a specified folder."""
 
     folder = Path(folder_path)
 
-    files = []
+    try:
+        if not folder.exists():
+            raise FileNotFoundError(
+                f"Folder not found: {folder}"
+            )
 
-    for item in folder.iterdir():
-        if item.is_file():
-            files.append(item)
+        if not folder.is_dir():
+            raise NotADirectoryError(
+                f"Not a directory: {folder}"
+            )
 
-    return files
+        return [
+            item for item in folder.iterdir()
+            if item.is_file()
+        ]
+
+    except OSError as error:
+        logging.error("Could not retrieve files: %s", error)
+        raise
 
 
 def get_file_extension(file_path):
-    """
-    Identify the extension of a file.
-    """
+    """Identify the extension of a file."""
 
     file = Path(file_path)
 
@@ -30,40 +49,67 @@ def get_file_extension(file_path):
 
 
 def get_file_category(file_path):
-    """
-    Determine which category a file belongs to.
-    """
+    """Determine the category of a file."""
 
     extension = get_file_extension(file_path)
 
     for category, extensions in FILE_CATEGORIES.items():
+
         if extension in extensions:
             return category
 
     return "Other"
-    
+
 
 def organize_file(file_path, destination_folder):
-    """
-    Move a file into its destination folder.
-    """
+    """Move a file into its destination folder."""
 
     file_path = Path(file_path)
     destination_folder = Path(destination_folder)
 
-    # Create destination folder if necessary
-    destination_folder.mkdir(parents=True, exist_ok=True)
+    try:
+        if not file_path.is_file():
+            raise FileNotFoundError(
+                f"Source file not found: {file_path}"
+            )
 
-    # Build destination file path
-    destination_path = destination_folder / file_path.name
+        destination_folder.mkdir(
+            parents=True,
+            exist_ok=True
+        )
 
-    # Prevent overwriting existing files
-    if destination_path.exists():
-        print(f"Skipped: {file_path.name} already exists.")
+        destination_path = destination_folder / file_path.name
+
+        if destination_path.exists():
+            logging.warning(
+                "Duplicate file skipped: %s",
+                file_path.name
+            )
+            return False
+
+        shutil.move(
+            str(file_path),
+            str(destination_path)
+        )
+
+        logging.info(
+            "Moved %s to %s",
+            file_path.name,
+            destination_folder
+        )
+
+        return True
+
+    except (OSError, shutil.Error) as error:
+
+        logging.error(
+            "Failed to move %s: %s",
+            file_path.name,
+            error
+        )
+
+        print(f"Error moving {file_path.name}: {error}")
+
         return False
 
-    # Move the file
-    shutil.move(str(file_path), str(destination_path))
-
-    return True
 
