@@ -18,3 +18,11 @@ def get_files(folder_path):
     return files
 
 
+def get_file_extension(file_path):
+    """
+    Identify the extension of a file.
+    """
+
+    file = Path(file_path)
+
+    return file.suffix.lower()
