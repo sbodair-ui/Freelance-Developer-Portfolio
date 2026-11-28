@@ -1,23 +1,17 @@
 
 from pathlib import Path
-
-from organizer import (
-    get_files,
-    get_file_extension,
-    get_file_category
-)
+from organizer import get_files, get_file_extension, get_file_category
 
 
 def main():
-
-    # Locate the sample_files folder
+    # Step 1: Locate the sample_files folder
     project_folder = Path(__file__).parent
     sample_folder = project_folder / "sample_files"
 
-    # Retrieve files
+    # Step 2: Retrieve files
     files = get_files(sample_folder)
 
-    # Display results
+    # Step 3: Display results
     print("\nFILE ORGANIZER")
     print("----------------------------")
 
@@ -30,10 +24,13 @@ def main():
         print(f"Category: {category}")
         print("----------------------------")
 
+    # Step 4: Display total
     print(f"Total files found: {len(files)}")
 
 
+# Start application
 if __name__ == "__main__":
     main()
+
 
 
