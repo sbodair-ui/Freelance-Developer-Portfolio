@@ -1,5 +1,5 @@
 from pathlib import Path
-from organizer import get_files, get_file_extension
+from organizer import get_files, get_file_extension, get_file_category
 
 
 def main():
@@ -15,8 +15,14 @@ def main():
   print("\nFILE ORGANIZER")
   print("----------------------------")
 
-  for file in files:
+for file in files:
     extension = get_file_extension(file)
+    category = get_file_category(file)
+
+    print(f"File: {file.name}")
+    print(f"Extension: {extension}")
+    print(f"Category: {category}")
+    print("----------------------------")
 
     print(f"File: {file.name} | Extension: {extension}")
 
