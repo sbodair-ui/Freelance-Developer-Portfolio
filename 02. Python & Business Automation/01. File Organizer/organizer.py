@@ -1,6 +1,6 @@
 
 from pathlib import Path
-
+from config import FILE_CATEGORIES
 
 def get_files(folder_path):
     """
