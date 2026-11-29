@@ -8,7 +8,9 @@ from organizer import (
     get_files,
     get_file_extension,
     get_file_category,
-    organize_file
+    organize_file,
+    preview_organization,
+    generate_organization_report
 )
 from organizer import preview_organization
 
