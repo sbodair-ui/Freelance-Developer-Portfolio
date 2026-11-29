@@ -113,3 +113,35 @@ def organize_file(file_path, destination_folder):
         return False
 
 
+def preview_organization(folder_path):
+    """
+    Preview how files would be organized.
+    Does not create folders or move files.
+    """
+
+    folder = Path(folder_path)
+    files = get_files(folder)
+
+    preview_results = []
+
+    for file in files:
+
+        category = get_file_category(file)
+
+        destination_folder = folder / category
+        destination_path = destination_folder / file.name
+
+        if destination_path.exists():
+            status = "Skipped - destination already exists"
+        else:
+            status = "Would move"
+
+        preview_results.append({
+            "filename": file.name,
+            "category": category,
+            "destination": destination_folder,
+            "status": status
+        })
+
+    return preview_results
+
