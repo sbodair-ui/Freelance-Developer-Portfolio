@@ -103,9 +103,6 @@ class TestFileOrganizer(unittest.TestCase):
             self.assertTrue(source.exists())
 
 
-if __name__ == "__main__":
-    unittest.main()
-
     # Test 9: Preview identifies files
     def test_preview_organization(self):
 
@@ -144,4 +141,11 @@ if __name__ == "__main__":
             self.assertFalse(
                 (folder / "Documents").exists()
             )
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+
 
