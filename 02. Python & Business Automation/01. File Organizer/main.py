@@ -91,33 +91,50 @@ def main():
             print("\nPREVIEW COMPLETE - NO FILES MOVED")
 
         # ORGANIZE MODE
-        elif args.organize:
 
+        elif args.organize:
             print("MODE: ORGANIZE\n")
 
             files = get_files(folder)
+            results = []
 
             organized_count = 0
             skipped_count = 0
+            failed_count = 0
 
             for file in files:
-
                 category = get_file_category(file)
                 destination = folder / category
 
-                success = organize_file(file, destination)
+                status = organize_file(file, destination)
 
-                if success:
+                results.append({
+                    "filename": file.name,
+                    "category": category,
+                    "status": status
+                })
+
+                if status == "organized":
                     print(f"Organized: {file.name} -> {category}")
                     organized_count += 1
-                else:
+
+                elif status == "skipped":
                     print(f"Skipped: {file.name}")
                     skipped_count += 1
+
+                else:
+                    print(f"Failed: {file.name}")
+                    failed_count += 1
+
+            report_path = Path.cwd() / "organization_report.txt"
+
+            generate_organization_report(results, report_path)
 
             print("----------------------------")
             print(f"Files organized: {organized_count}")
             print(f"Files skipped: {skipped_count}")
-
+            print(f"Files failed: {failed_count}")
+            print(f"\nReport saved to: {report_path}")
             print("\nORGANIZATION COMPLETE")
 
     except OSError as error:
