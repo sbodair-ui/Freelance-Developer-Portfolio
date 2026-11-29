@@ -106,3 +106,42 @@ class TestFileOrganizer(unittest.TestCase):
 if __name__ == "__main__":
     unittest.main()
 
+    # Test 9: Preview identifies files
+    def test_preview_organization(self):
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+
+            folder = Path(temp_dir)
+
+            source = folder / "report.pdf"
+            source.write_text("Sample document")
+
+            results = preview_organization(folder)
+
+            self.assertEqual(len(results), 1)
+            self.assertEqual(
+                results[0]["category"],
+                "Documents"
+            )
+            self.assertEqual(
+                results[0]["status"],
+                "Would move"
+            )
+
+    # Test 10: Preview does not move files
+    def test_preview_does_not_move_files(self):
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+
+            folder = Path(temp_dir)
+
+            source = folder / "report.pdf"
+            source.write_text("Sample document")
+
+            preview_organization(folder)
+
+            self.assertTrue(source.exists())
+            self.assertFalse(
+                (folder / "Documents").exists()
+            )
+
