@@ -99,7 +99,7 @@ class TestFileOrganizer(unittest.TestCase):
 
             result = organize_file(source, destination)
 
-            self.assertFalse(result)
+            self.assertEqual(result, "skipped")
             self.assertTrue(source.exists())
 
 
