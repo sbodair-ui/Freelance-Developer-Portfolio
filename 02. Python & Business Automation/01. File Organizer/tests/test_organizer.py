@@ -10,6 +10,7 @@ from organizer import (
     get_file_category,
     organize_file
 )
+from organizer import preview_organization
 
 
 class TestFileOrganizer(unittest.TestCase):
