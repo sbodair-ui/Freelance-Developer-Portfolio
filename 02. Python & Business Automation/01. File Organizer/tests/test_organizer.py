@@ -144,6 +144,97 @@ class TestFileOrganizer(unittest.TestCase):
                 (folder / "Documents").exists()
             )
 
+    def test_generate_report(self):
+        """Test that an organization report is created."""
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "report.txt"
+
+            results = [
+                {
+                    "filename": "notes.txt",
+                    "category": "Documents",
+                    "status": "organized"
+                },
+                {
+                    "filename": "photo.jpg",
+                    "category": "Images",
+                    "status": "organized"
+                }
+            ]
+
+            generate_organization_report(results, report_path)
+
+            self.assertTrue(report_path.exists())
+
+            report = report_path.read_text(encoding="utf-8")
+
+            self.assertIn("Total files scanned: 2", report)
+            self.assertIn("Files organized: 2", report)
+            self.assertIn("Documents: 1", report)
+            self.assertIn("Images: 1", report)
+
+
+    def test_report_counts_skipped_and_failed(self):
+        """Test skipped and failed file counts."""
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "report.txt"
+
+            results = [
+                {
+                    "filename": "notes.txt",
+                    "category": "Documents",
+                    "status": "organized"
+                },
+                {
+                    "filename": "photo.jpg",
+                    "category": "Images",
+                    "status": "skipped"
+                },
+                {
+                    "filename": "video.mp4",
+                    "category": "Videos",
+                    "status": "failed"
+                }
+            ]
+
+            generate_organization_report(results, report_path)
+
+            report = report_path.read_text(encoding="utf-8")
+
+            self.assertIn("Total files scanned: 3", report)
+            self.assertIn("Files organized: 1", report)
+            self.assertIn("Files skipped: 1", report)
+            self.assertIn("Files failed: 1", report)
+
+
+    def test_empty_report(self):
+        """Test report generation with no files."""
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "report.txt"
+
+            generate_organization_report([], report_path)
+
+            report = report_path.read_text(encoding="utf-8")
+
+            self.assertIn("Total files scanned: 0", report)
+            self.assertIn("No files were organized.", report)
+
+
+    def test_report_contains_end_message(self):
+        """Test that the report contains its ending message."""
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            report_path = Path(temp_dir) / "report.txt"
+
+            generate_organization_report([], report_path)
+
+            report = report_path.read_text(encoding="utf-8")
+
+            self.assertIn("END OF REPORT", report)
+
 
 if __name__ == "__main__":
     unittest.main()
