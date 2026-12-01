@@ -52,7 +52,10 @@ def get_file_category(file_path: str | Path) -> str:
     return "Other"
 
 
-def organize_file(file_path, destination_folder):
+def organize_file(
+    file_path: str | Path,
+    destination_folder: str | Path
+) -> str:
     """Move a file into its destination folder."""
     file_path = Path(file_path)
     destination_folder = Path(destination_folder)
@@ -98,7 +101,7 @@ def organize_file(file_path, destination_folder):
         return "failed"
 
 
-def preview_organization(folder_path):
+def preview_organization(folder_path: str | Path) -> list[dict]:
     """
     Preview how files would be organized.
     Does not create folders or move files.
@@ -128,7 +131,10 @@ def preview_organization(folder_path):
     return preview_results
 
 
-def generate_organization_report(results, report_path):
+def generate_organization_report(
+    results: list[dict],
+    report_path: str | Path
+) -> Path:
     """Generate a text report from organization results."""
 
     total_files = len(results)
