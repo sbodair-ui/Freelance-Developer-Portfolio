@@ -1,10 +1,25 @@
-
 import shutil
 import logging
 
 from pathlib import Path
+from typing import TypedDict
+
 from config import FILE_CATEGORIES
 
+class PreviewResult(TypedDict):
+    """Structure of a file organization preview result."""
+
+    filename: str
+    category: str
+    destination: Path
+    status: str
+
+class OrganizationResult(TypedDict):
+    """Structure of an actual file organization result."""
+
+    filename: str
+    category: str
+    status: str
 
 # Configure logging
 logging.basicConfig(
@@ -101,7 +116,9 @@ def organize_file(
         return "failed"
 
 
-def preview_organization(folder_path: str | Path) -> list[dict]:
+def preview_organization(
+    folder_path: str | Path
+) -> list[PreviewResult]::
     """
     Preview how files would be organized.
     Does not create folders or move files.
@@ -132,7 +149,7 @@ def preview_organization(folder_path: str | Path) -> list[dict]:
 
 
 def generate_organization_report(
-    results: list[dict],
+    results: list[OrganizationResult],
     report_path: str | Path
 ) -> Path:
     """Generate a text report from organization results."""
