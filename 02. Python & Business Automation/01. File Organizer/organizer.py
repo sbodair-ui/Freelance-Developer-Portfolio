@@ -35,13 +35,13 @@ def get_files(folder_path: str | Path) -> list[Path]:
         raise
 
 
-def get_file_extension(file_path):
+def get_file_extension(file_path: str | Path) -> str:
     """Identify the extension of a file."""
     file = Path(file_path)
     return file.suffix.lower()
 
 
-def get_file_category(file_path):
+def get_file_category(file_path: str | Path) -> str:
     """Determine the category of a file."""
     extension = get_file_extension(file_path)
 
