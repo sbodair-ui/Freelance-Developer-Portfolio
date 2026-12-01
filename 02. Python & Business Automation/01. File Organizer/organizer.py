@@ -14,7 +14,7 @@ logging.basicConfig(
 )
 
 
-def get_files(folder_path):
+def get_files(folder_path: str | Path) -> list[Path]:
     """Retrieve files from a specified folder."""
     folder = Path(folder_path)
 
