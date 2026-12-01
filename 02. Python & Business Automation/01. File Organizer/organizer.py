@@ -119,7 +119,6 @@ def organize_file(
             error
         )
 
-        print(f"Error moving {file_path.name}: {error}")
         return "failed"
 
 
