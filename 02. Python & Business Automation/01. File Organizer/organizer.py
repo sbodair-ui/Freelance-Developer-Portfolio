@@ -21,13 +21,20 @@ class OrganizationResult(TypedDict):
     category: str
     status: str
 
-# Configure logging
-logging.basicConfig(
-    filename="organizer.log",
-    level=logging.INFO,
-    format="%(asctime)s - %(levelname)s - %(message)s"
-)
 
+def configure_logging():
+    """Configure application logging."""
+
+    logging.basicConfig(
+        filename="organizer.log",
+        level=logging.INFO,
+        format="%(asctime)s - %(levelname)s - %(message)s"
+    )
+
+
+logger = logging.getLogger("file_organizer")
+
+configure_logging()
 
 def get_files(folder_path: str | Path) -> list[Path]:
     """Retrieve files from a specified folder."""
@@ -46,7 +53,7 @@ def get_files(folder_path: str | Path) -> list[Path]:
         ]
 
     except OSError as error:
-        logging.error("Could not retrieve files: %s", error)
+        logger.error("Could not retrieve files: %s", error)
         raise
 
 
@@ -86,7 +93,7 @@ def organize_file(
         destination_path = destination_folder / file_path.name
 
         if destination_path.exists():
-            logging.warning(
+            logger.warning(
                 "Duplicate file skipped: %s",
                 file_path.name
             )
@@ -97,7 +104,7 @@ def organize_file(
             str(destination_path)
         )
 
-        logging.info(
+        logger.info(
             "Moved %s to %s",
             file_path.name,
             destination_folder
@@ -106,7 +113,7 @@ def organize_file(
         return "organized"
 
     except (OSError, shutil.Error) as error:
-        logging.error(
+        logger.error(
             "Failed to move %s: %s",
             file_path.name,
             error
@@ -215,7 +222,7 @@ def generate_organization_report(
         encoding="utf-8"
     )
 
-    logging.info(
+    logger.info(
         "Organization report saved to %s",
         report_file
     )
