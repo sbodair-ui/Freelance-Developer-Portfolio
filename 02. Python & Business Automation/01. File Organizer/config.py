@@ -7,3 +7,7 @@ FILE_CATEGORIES = {
     "Archives": [".zip", ".rar"],
 }
 
+# Default application settings
+DEFAULT_FOLDER = "sample_files"
+REPORT_FILENAME = "organization_report.txt"
+LOG_FILENAME = "organizer.log"
