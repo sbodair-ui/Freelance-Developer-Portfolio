@@ -34,7 +34,6 @@ def configure_logging():
         format="%(asctime)s - %(levelname)s - %(message)s"
     )
 
-
 logger = logging.getLogger("file_organizer")
 
 configure_logging()
