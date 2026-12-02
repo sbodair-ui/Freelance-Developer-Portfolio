@@ -4,7 +4,10 @@ import logging
 from pathlib import Path
 from typing import TypedDict
 
-from config import FILE_CATEGORIES
+from config import (
+    FILE_CATEGORIES,
+    LOG_FILENAME
+)
 
 class PreviewResult(TypedDict):
     """Structure of a file organization preview result."""
@@ -26,7 +29,7 @@ def configure_logging():
     """Configure application logging."""
 
     logging.basicConfig(
-        filename="organizer.log",
+        filename=LOG_FILENAME,
         level=logging.INFO,
         format="%(asctime)s - %(levelname)s - %(message)s"
     )
