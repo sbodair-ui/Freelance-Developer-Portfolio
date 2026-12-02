@@ -124,7 +124,7 @@ def organize_file(
 
 def preview_organization(
     folder_path: str | Path
-) -> list[PreviewResult]::
+) -> list[PreviewResult]:
     """
     Preview how files would be organized.
     Does not create folders or move files.
