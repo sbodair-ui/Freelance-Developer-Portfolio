@@ -3,6 +3,8 @@ import argparse
 
 from pathlib import Path
 
+from config import DEFAULT_FOLDER, REPORT_FILENAME
+
 from organizer import (
     get_files,
     get_file_category,
