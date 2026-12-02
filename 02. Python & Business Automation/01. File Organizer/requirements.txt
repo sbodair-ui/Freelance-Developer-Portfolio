@@ -1,1 +1,4 @@
 
+# This project uses Python standard-library modules.
+# No external packages are currently required.
+
