@@ -39,7 +39,7 @@ def create_parser():
     # Choose folder
     parser.add_argument(
         "--folder",
-        default="sample_files",
+        default=DEFAULT_FOLDER,
         help="Folder containing files to organize."
     )
 
@@ -128,7 +128,7 @@ def main():
                     print(f"Failed: {file.name}")
                     failed_count += 1
 
-            report_path = Path.cwd() / "organization_report.txt"
+            report_path = Path.cwd() / REPORT_FILENAME
 
             generate_organization_report(results, report_path)
 
