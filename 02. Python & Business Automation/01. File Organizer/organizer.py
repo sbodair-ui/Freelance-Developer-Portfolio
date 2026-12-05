@@ -78,11 +78,13 @@ def get_file_category(file_path: str | Path) -> str:
     return "Other"
 
 
+
 def organize_file(
     file_path: str | Path,
     destination_folder: str | Path
 ) -> str:
     """Move a file into its destination folder."""
+
     file_path = Path(file_path)
     destination_folder = Path(destination_folder)
 
@@ -96,13 +98,19 @@ def organize_file(
 
         destination_path = destination_folder / file_path.name
 
+        # Generate a unique filename if a duplicate exists.
         if destination_path.exists():
-            logger.warning(
-                "Duplicate file skipped: %s",
-                file_path.name
-            )
-            return "skipped"
 
+            stem = file_path.stem
+            extension = file_path.suffix
+            counter = 1
+
+            while destination_path.exists():
+                new_filename = f"{stem}_{counter}{extension}"
+                destination_path = destination_folder / new_filename
+                counter += 1
+
+        # Move the file to its destination.
         shutil.move(
             str(file_path),
             str(destination_path)
@@ -111,7 +119,7 @@ def organize_file(
         logger.info(
             "Moved %s to %s",
             file_path.name,
-            destination_folder
+            destination_path
         )
 
         return "organized"
@@ -124,8 +132,6 @@ def organize_file(
         )
 
         return "failed"
-
-
 
 def preview_organization(
     folder_path: str | Path
