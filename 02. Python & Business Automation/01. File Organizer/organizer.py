@@ -38,8 +38,9 @@ logger = logging.getLogger("file_organizer")
 
 configure_logging()
 
+
 def get_files(folder_path: str | Path) -> list[Path]:
-    """Retrieve files from a specified folder."""
+    """Retrieve files recursively from a specified folder."""
     folder = Path(folder_path)
 
     try:
@@ -50,13 +51,14 @@ def get_files(folder_path: str | Path) -> list[Path]:
             raise NotADirectoryError(f"Not a directory: {folder}")
 
         return [
-            item for item in folder.iterdir()
+            item for item in folder.rglob("*")
             if item.is_file()
         ]
 
     except OSError as error:
         logger.error("Could not retrieve files: %s", error)
         raise
+
 
 
 def get_file_extension(file_path: str | Path) -> str:
