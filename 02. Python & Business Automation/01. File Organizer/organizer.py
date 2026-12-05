@@ -126,6 +126,7 @@ def organize_file(
         return "failed"
 
 
+
 def preview_organization(
     folder_path: str | Path
 ) -> list[PreviewResult]:
@@ -138,7 +139,21 @@ def preview_organization(
 
     preview_results = []
 
+    # Identify existing category folders
+    category_folders = {
+        folder / category
+        for category in FILE_CATEGORIES
+    }
+
     for file in files:
+
+        # Skip files already inside category folders
+        if any(
+            category_folder in file.parents
+            for category_folder in category_folders
+        ):
+            continue
+
         category = get_file_category(file)
         destination_folder = folder / category
         destination_path = destination_folder / file.name
@@ -156,6 +171,7 @@ def preview_organization(
         })
 
     return preview_results
+
 
 
 def generate_organization_report(
