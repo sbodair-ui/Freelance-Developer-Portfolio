@@ -100,8 +100,11 @@ class TestFileOrganizer(unittest.TestCase):
                 (destination / "report.pdf").exists()
             )
 
-    # Test 9: Prevent duplicate files
+  
+    # Test 9: Preserve duplicate files with unique filenames
     def test_duplicate_file(self):
+        """Test that duplicate files receive unique filenames."""
+
         with tempfile.TemporaryDirectory() as temp_dir:
             folder = Path(temp_dir)
 
@@ -117,8 +120,25 @@ class TestFileOrganizer(unittest.TestCase):
 
             result = organize_file(source, destination)
 
-            self.assertEqual(result, "skipped")
-            self.assertTrue(source.exists())
+            self.assertEqual(result, "organized")
+
+            self.assertFalse(source.exists())
+
+            self.assertTrue(existing_file.exists())
+
+            duplicate_file = destination / "report_1.pdf"
+
+            self.assertTrue(duplicate_file.exists())
+
+            self.assertEqual(
+                duplicate_file.read_text(),
+                "New document"
+            )
+
+            self.assertEqual(
+                existing_file.read_text(),
+                "Existing document"
+            )
 
     # Test 10: Preview identifies files
     def test_preview_organization(self):
