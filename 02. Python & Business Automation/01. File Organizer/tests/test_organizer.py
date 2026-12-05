@@ -12,50 +12,68 @@ from organizer import (
     preview_organization,
     generate_organization_report
 )
-from organizer import preview_organization
 
 
 class TestFileOrganizer(unittest.TestCase):
 
-    # Test 1: Identify file extensions
+    # Test 1: Retrieve files recursively
+    def test_get_files_recursively(self):
+        """Test that files inside nested folders are discovered."""
+
+        with tempfile.TemporaryDirectory() as temp_dir:
+            folder = Path(temp_dir)
+
+            # Create a nested folder structure
+            nested_folder = folder / "Documents" / "Reports"
+            nested_folder.mkdir(parents=True)
+
+            # Create files at different folder levels
+            (folder / "main.txt").touch()
+            (folder / "Documents" / "notes.txt").touch()
+            (nested_folder / "report.pdf").touch()
+
+            files = get_files(folder)
+
+            self.assertEqual(len(files), 3)
+
+    # Test 2: Identify file extensions
     def test_file_extension(self):
         self.assertEqual(
             get_file_extension("report.pdf"),
             ".pdf"
         )
 
-    # Test 2: Recognize uppercase extensions
+    # Test 3: Recognize uppercase extensions
     def test_uppercase_extension(self):
         self.assertEqual(
             get_file_extension("PHOTO.JPG"),
             ".jpg"
         )
 
-    # Test 3: Categorize documents
+    # Test 4: Categorize documents
     def test_document_category(self):
         self.assertEqual(
             get_file_category("report.pdf"),
             "Documents"
         )
 
-    # Test 4: Categorize spreadsheets
+    # Test 5: Categorize spreadsheets
     def test_spreadsheet_category(self):
         self.assertEqual(
             get_file_category("sales.xlsx"),
             "Spreadsheets"
         )
 
-    # Test 5: Handle unsupported extensions
+    # Test 6: Handle unsupported extensions
     def test_other_category(self):
         self.assertEqual(
             get_file_category("unknown.xyz"),
             "Other"
         )
 
-    # Test 6: Retrieve files
+    # Test 7: Retrieve files
     def test_get_files(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-
             folder = Path(temp_dir)
 
             (folder / "report.pdf").touch()
@@ -65,10 +83,9 @@ class TestFileOrganizer(unittest.TestCase):
 
             self.assertEqual(len(files), 2)
 
-    # Test 7: Move a file successfully
+    # Test 8: Move a file successfully
     def test_organize_file(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-
             folder = Path(temp_dir)
 
             source = folder / "report.pdf"
@@ -83,10 +100,9 @@ class TestFileOrganizer(unittest.TestCase):
                 (destination / "report.pdf").exists()
             )
 
-    # Test 8: Prevent duplicate files
+    # Test 9: Prevent duplicate files
     def test_duplicate_file(self):
         with tempfile.TemporaryDirectory() as temp_dir:
-
             folder = Path(temp_dir)
 
             source = folder / "report.pdf"
@@ -104,12 +120,9 @@ class TestFileOrganizer(unittest.TestCase):
             self.assertEqual(result, "skipped")
             self.assertTrue(source.exists())
 
-
-    # Test 9: Preview identifies files
+    # Test 10: Preview identifies files
     def test_preview_organization(self):
-
         with tempfile.TemporaryDirectory() as temp_dir:
-
             folder = Path(temp_dir)
 
             source = folder / "report.pdf"
@@ -127,11 +140,9 @@ class TestFileOrganizer(unittest.TestCase):
                 "Would move"
             )
 
-    # Test 10: Preview does not move files
+    # Test 11: Preview does not move files
     def test_preview_does_not_move_files(self):
-
         with tempfile.TemporaryDirectory() as temp_dir:
-
             folder = Path(temp_dir)
 
             source = folder / "report.pdf"
@@ -144,6 +155,7 @@ class TestFileOrganizer(unittest.TestCase):
                 (folder / "Documents").exists()
             )
 
+    # Test 12: Generate organization report
     def test_generate_report(self):
         """Test that an organization report is created."""
 
@@ -174,7 +186,7 @@ class TestFileOrganizer(unittest.TestCase):
             self.assertIn("Documents: 1", report)
             self.assertIn("Images: 1", report)
 
-
+    # Test 13: Count skipped and failed files
     def test_report_counts_skipped_and_failed(self):
         """Test skipped and failed file counts."""
 
@@ -208,7 +220,7 @@ class TestFileOrganizer(unittest.TestCase):
             self.assertIn("Files skipped: 1", report)
             self.assertIn("Files failed: 1", report)
 
-
+    # Test 14: Generate an empty report
     def test_empty_report(self):
         """Test report generation with no files."""
 
@@ -222,7 +234,7 @@ class TestFileOrganizer(unittest.TestCase):
             self.assertIn("Total files scanned: 0", report)
             self.assertIn("No files were organized.", report)
 
-
+    # Test 15: Check report ending message
     def test_report_contains_end_message(self):
         """Test that the report contains its ending message."""
 
@@ -238,6 +250,7 @@ class TestFileOrganizer(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
 
 
 
