@@ -13,6 +13,11 @@ from organizer import (
     generate_organization_report
 )
 
+from config import (
+    DEFAULT_FOLDER,
+    REPORT_FILENAME,
+    FILE_CATEGORIES
+)
 
 def create_parser():
     """Create command-line arguments."""
@@ -97,7 +102,13 @@ def main():
         elif args.organize:
             print("MODE: ORGANIZE\n")
 
-            files = get_files(folder)
+            files = [
+    file for file in get_files(folder)
+    if not any(
+        (folder / category) in file.parents
+        for category in FILE_CATEGORIES
+    )
+]
             results = []
 
             organized_count = 0
